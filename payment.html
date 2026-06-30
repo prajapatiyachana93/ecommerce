@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Payment Page</title>
+    <!-- Tailwind CSS for modern, responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for lightweight client-side interactions -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 antialiased">
+
+    <!-- Header / Nav -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <span class="text-xl font-bold tracking-tight text-indigo-600 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                SECURESHIELD
+            </span>
+            <span class="text-xs text-gray-500 flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-500" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                </svg>
+                256-bit Encryption
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 lg:py-12" 
+          x-data="{ 
+              paymentMethod: 'card', 
+              subtotal: 299.00, 
+              discount: 0.00, 
+              shipping: 0.00,
+              couponCode: '',
+              couponApplied: false,
+              couponError: false,
+              applyCoupon() {
+                  if(this.couponCode.toUpperCase() === 'SAVE10') {
+                      this.discount = 29.90;
+                      this.couponApplied = true;
+                      this.couponError = false;
+                  } else {
+                      this.couponError = true;
+                  }
+              },
+              get total() {
+                  return (this.subtotal - this.discount + this.shipping).toFixed(2);
+              }
+          }">
+          
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            
+            <!-- Left Side: Checkout Forms (8 Columns) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Section 1: Contact Information -->
+                <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <span class="bg-indigo-50 text-indigo-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
+                        Contact Information
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Email Address</label>
+                            <input type="email" required placeholder="alex@example.com" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Phone Number</label>
+                            <input type="tel" placeholder="+1 (555) 000-0000" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Billing Address -->
+                <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <span class="bg-indigo-50 text-indigo-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
+                        Billing Address
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">First Name</label>
+                                <input type="text" required placeholder="Alex" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Last Name</label>
+                                <input type="text" required placeholder="Morgan" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Street Address</label>
+                            <input type="text" required placeholder="123 Main Street, Apt 4B" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="col-span-2 md:col-span-1">
+                                <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">City</label>
+                                <input type="text" required placeholder="New York" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">State / Region</label>
+                                <input type="text" required placeholder="NY" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">ZIP / Postal</label>
+                                <input type="text" required placeholder="10001" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Payment Method Selection & Inputs -->
+                <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <span class="bg-indigo-50 text-indigo-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
+                        Payment Method
+                    </h2>
+                    
+                    <!-- Tabs for Payment Options -->
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <button type="button" 
+                                @click="paymentMethod = 'card'"
+                                :class="paymentMethod === 'card' ? 'border-indigo-600 bg-indigo-50/50 text-indigo-600' : 'border-gray-200 text-gray-600 hover:bg-gray-50'"
+                                class="flex flex-col items-center justify-center py-3 px-2 border-2 rounded-xl font-medium text-sm transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                            </svg>
+                            Card
+                        </button>
+                        <button type="button" 
+                                @click="paymentMethod = 'paypal'"
+                                :class="paymentMethod === 'paypal' ? 'border-indigo-600 bg-indigo-50/50 text-indigo-600' : 'border-gray-200 text-gray-600 hover:bg-gray-50'"
+                                class="flex flex-col items-center justify-center py-3 px-2 border-2 rounded-xl font-medium text-sm transition">
+                            <span class="font-bold italic text-sm tracking-tight mb-1">Pay<span class="text-blue-500">Pal</span></span>
+                            Wallet
+                        </button>
+                        <button type="button" 
+                                @click="paymentMethod = 'apple'"
+                                :class="paymentMethod === 'apple' ? 'border-indigo-600 bg-indigo-50/50 text-indigo-600' : 'border-gray-200 text-gray-600 hover:bg-gray-50'"
+                                class="flex flex-col items-center justify-center py-3 px-2 border-2 rounded-xl font-medium text-sm transition">
+                            <span class="font-bold text-sm tracking-tight flex items-center gap-1 mb-1"> Pay</span>
+                            Express
+                        </button>
+                    </div>
+
+                    <!-- Conditional Form Frameworks -->
+                    <!-- 1. Credit Card Form -->
+                    <div x-show="paymentMethod === 'card'" x-transition:enter class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Cardholder Name</label>
+                            <input type="text" placeholder="Alex Morgan" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Card Number</label>
+                            <div class="relative">
+                                <input type="text" max-length="19" placeholder="0000 0000 0000 0000" class="w-full pl-4 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                                <div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
+                                    <span class="w-7 h-5 bg-gray-200 rounded-sm inline-block text-[8px] font-bold text-center leading-5 text-gray-500">VISA</span>
+                                    <span class="w-7 h-5 bg-gray-200 rounded-sm inline-block text-[8px] font-bold text-center leading-5 text-gray-500">MC</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Expiration Date</label>
+                                <input type="text" placeholder="MM / YY" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">CVC / CVV</label>
+                                <input type="password" max-length="4" placeholder="•••" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. PayPal Gateway Message -->
+                    <div x-show="paymentMethod === 'paypal'" class="text-center py-6 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+                        <p class="text-sm text-gray-600 mb-3">You will be redirected to PayPal to complete your purchase securely.</p>
+                        <span class="inline-block bg-amber-400 text-blue-900 px-6 py-2 rounded-full text-sm font-bold shadow-sm">PayWith PayPal</span>
+                    </div>
+
+                    <!-- 3. Apple Pay Gateway Message -->
+                    <div x-show="paymentMethod === 'apple'" class="text-center py-6 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+                        <p class="text-sm text-gray-600 mb-3">Authorize transaction safely via Apple Touch ID, Face ID, or Passcode.</p>
+                        <span class="inline-block bg-black text-white px-8 py-2.5 rounded-lg text-sm font-semibold tracking-wide shadow-sm"> Pay</span>
+                    </div>
+
+                </section>
+
+                <!-- Complete Purchase CTA -->
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-base py-4 px-6 rounded-2xl shadow-lg shadow-indigo-600/10 hover:shadow-indigo-600/20 transform active:scale-[0.99] transition duration-150 flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    Pay $<span x-text="total"></span> Now
+                </button>
+            </div>
+
+            <!-- Right Side: Order Summary sticky side rail (5 Columns) -->
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:sticky lg:top-24">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Order Summary</h3>
+                    
+                    <!-- Line Items Stack -->
+                    <div class="divide-y divide-gray-100 mb-6">
+                        <!-- Product Item -->
+                        <div class="flex gap-4 pb-4">
+                            <div class="w-16 h-16 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=150&auto=format&fit=crop&q=80" alt="Product thumbnail" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-medium text-sm text-gray-800 line-clamp-1">AeroSound X-100 Pro Headphones</h4>
+                                <p class="text-xs text-gray-400 mt-0.5">Qty: 1 • Matte Black</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="text-sm font-semibold text-gray-900">$299.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Code Input Box -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Have a promo code?</label>
+                        <div class="flex gap-2">
+                            <input type="text" x-model="couponCode" placeholder="Try 'SAVE10'" :disabled="couponApplied"
+                                   class="flex-grow px-3 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition disabled:opacity-60">
+                            <button type="button" @click="applyCoupon()" :disabled="couponApplied"
+                                    class="bg-gray-900 text-white text-xs font-medium px-4 py-2 rounded-xl hover:bg-gray-800 transition disabled:bg-emerald-500 disabled:text-white">
+                                <span x-text="couponApplied ? 'Applied' : 'Apply'"></span>
+                            </button>
+                        </div>
+                        <p x-show="couponError" class="text-xs text-rose-500 mt-1.5" style="display: none;">Invalid promo code.</p>
+                        <p x-show="couponApplied" class="text-xs text-emerald-600 mt-1.5 font-medium" style="display: none;">🎉 Promo code 'SAVE10' applied (-10%)!</p>
+                    </div>
+
+                    <!-- Totals Breakdown Matrix -->
+                    <div class="space-y-3 border-t border-gray-100 pt-4 text-sm">
+                        <div class="flex justify-between text-gray-500">
+                            <span>Subtotal</span>
+                            <span class="font-medium text-gray-900" x-text="'$' + subtotal.toFixed(2)"></span>
+                        </div>
+                        <div class="flex justify-between text-gray-500" x-show="discount > 0" style="display: none;">
+                            <span>Discount</span>
+                            <span class="font-medium text-emerald-600" x-text="'-$' + discount.toFixed(2)"></span>
+                        </div>
+                        <div class="flex justify-between text-gray-500">
+                            <span>Shipping</span>
+                            <span class="font-medium text-gray-900" x-text="shipping === 0 ? 'Free' : '$' + shipping.toFixed(2)"></span>
+                        </div>
+                        <div class="flex justify-between text-base font-semibold text-gray-900 border-t border-gray-100 pt-3">
+                            <span>Total due</span>
+                            <span class="text-lg text-indigo-600" x-text="'$' + total"></span>
+                        </div>
+                    </div>
+
+                    <!-- Trust Signals Footer -->
+                    <div class="mt-6 pt-6 border-t border-gray-100 flex items-center justify-center gap-6 text-gray-400">
+                        <div class="flex flex-col items-center text-center">
+                            <span class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Money-Back Guarantee</span>
+                            <span class="text-xs font-medium text-gray-600 mt-0.5">30-day Risk Free</span>
+                        </div>
+                        <div class="w-px h-8 bg-gray-200"></div>
+                        <div class="flex flex-col items-center text-center">
+                            <span class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">Need assistance?</span>
+                            <span class="text-xs font-medium text-indigo-600 mt-0.5 cursor-pointer hover:underline">Chat with Support</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
