@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Wireless Headphones | Product Page</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for Interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 dynamic-pricing">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <span class="text-xl font-bold tracking-tight text-indigo-600">SONICCO</span>
+            <div class="flex items-center space-x-4">
+                <button class="relative p-2 text-gray-600 hover:text-indigo-600 transition">
+                    <!-- Shopping Bag Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Product Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" 
+          x-data="{ 
+              activeImage: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80',
+              selectedColor: 'Matte Black',
+              quantity: 1,
+              price: 299.00
+          }">
+        
+        <div class="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+            
+            <!-- Left: Image Gallery -->
+            <div class="flex flex-col">
+                <div class="w-full aspect-square rounded-2xl overflow-hidden bg-gray-100 shadow-md">
+                    <img :src="activeImage" alt="Premium Wireless Headphones Main View" class="w-full h-full object-center object-cover transition duration-300">
+                </div>
+                
+                <!-- Thumbnails -->
+                <div class="grid grid-cols-4 gap-4 mt-4">
+                    <button @click="activeImage = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80'" 
+                            class="aspect-square rounded-lg overflow-hidden bg-gray-100 border-2 transition"
+                            :class="activeImage.includes('1505740420928') ? 'border-indigo-600 ring-2 ring-indigo-600/20' : 'border-transparent'">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=150&auto=format&fit=crop&q=80" alt="Thumbnail 1" class="w-full h-full object-cover">
+                    </button>
+                    <button @click="activeImage = 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&auto=format&fit=crop&q=80'" 
+                            class="aspect-square rounded-lg overflow-hidden bg-gray-100 border-2 transition"
+                            :class="activeImage.includes('1484704849700') ? 'border-indigo-600 ring-2 ring-indigo-600/20' : 'border-transparent'">
+                        <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=150&auto=format&fit=crop&q=80" alt="Thumbnail 2" class="w-full h-full object-cover">
+                    </button>
+                    <button @click="activeImage = 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&auto=format&fit=crop&q=80'" 
+                            class="aspect-square rounded-lg overflow-hidden bg-gray-100 border-2 transition"
+                            :class="activeImage.includes('1583394838336') ? 'border-indigo-600 ring-2 ring-indigo-600/20' : 'border-transparent'">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=150&auto=format&fit=crop&q=80" alt="Thumbnail 3" class="w-full h-full object-cover">
+                    </button>
+                    <button @click="activeImage = 'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=800&auto=format&fit=crop&q=80'" 
+                            class="aspect-square rounded-lg overflow-hidden bg-gray-100 border-2 transition"
+                            :class="activeImage.includes('1618384887929') ? 'border-indigo-600 ring-2 ring-indigo-600/20' : 'border-transparent'">
+                        <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=150&auto=format&fit=crop&q=80" alt="Thumbnail 4" class="w-full h-full object-cover">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Product Information -->
+            <div class="mt-10 px-4 sm:px-0 lg:mt-0 flex flex-col justify-between">
+                <div>
+                    <!-- Brand & Title -->
+                    <span class="text-sm font-semibold tracking-wider text-indigo-600 uppercase">New Release</span>
+                    <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 mt-1">AeroSound X-100 Pro</h1>
+                    
+                    <!-- Pricing & Reviews -->
+                    <div class="mt-4 flex items-center justify-between border-b border-gray-200 pb-4">
+                        <span class="text-3xl font-bold text-gray-900" x-text="'$' + (price * quantity).toFixed(2)"></span>
+                        <div class="flex items-center">
+                            <div class="flex items-center text-amber-400">
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 Normally I can help with things like this, but I don't seem to have access to that content. You can try again or ask me for something else.
